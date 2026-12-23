@@ -1,0 +1,85 @@
+{
+  "name": "dsh-next-prompt",
+  "version": "0.1.0",
+  "description": "Suggest a next user message after DeepSeek Harness completes a turn. Accept with Tab or Right Arrow and edit before sending.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "prompt-suggestions"
+  ],
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./typert": "./lib/typert.host.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "assets/demo.gif",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "0.3.0-rc.4 || 0.3.0-rc.5 || 0.4.0-alpha.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-commands",
+        "@deepseek-ai/dsh-client-ui-session"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build",
+    "test:install": "node test/install.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.2.1",
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-typert-protocol": "*",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-agent": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-api-remotes": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-api-session-controller": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-store": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-commands": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-session": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-session": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-typert-registry": "0.3.0-rc.4",
+    "@types/node": "24.19.5",
+    "@types/react": "^19.0.0",
+    "esbuild": "0.28.2",
+    "jsdom": "27.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.1.2",
+    "zod": "4.6.6"
+  }
+}
