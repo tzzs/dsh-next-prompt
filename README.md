@@ -39,6 +39,7 @@ If you use `npx`, substitute `npx @deepseek-ai/dsh` for `dsh` in both **Web** co
 ### Versions and updates
 
 - To pin this version, use `"github:tzzs/dsh-next-prompt#v0.2.0"` as the package argument. To upgrade from a local archive or change versions, repeat the appropriate `add` command with the desired source and restart the client.
+- **No Git installed?** Replace the GitHub shorthand in either command with `https://github.com/tzzs/dsh-next-prompt/archive/refs/tags/v0.2.0.tar.gz`. Harness downloads this version directly over HTTPS.
 - To install a local package, replace the GitHub argument with the absolute path to `dsh-next-prompt-0.2.0.tgz`. Keep the file there while the profile refers to it.
 - The declared Harness versions are `0.3.0-rc.4`, `0.3.0-rc.5` and `0.4.0-alpha.1`. Desktop supplies its runtime. The standalone CLI uses Node.js `^24.22.3 || >=26.13.1`. Harness provides Cordis, LLM, Typert and Zod, so pnpm may warn about missing peers in the profile.
 - The command line installs the plugin. Suggestions appear in the chat composer in Desktop and Web. For the Pi terminal, see [Pi Next Prompt](https://github.com/tzzs/pi-next-prompt).
@@ -54,7 +55,7 @@ The plugin checks for a transition from running to idle. Opening an existing con
 
 ## Model and cost
 
-By default, the host uses the current chat model. Set these variables in the host process environment **before starting DSH**. For Desktop, the app itself must inherit them at launch. Setting them only during `dsh plugin add` has no effect on later launches. Harness reserves the `DSH_` prefix, so keep these settings out of project `.env` files.
+By default, the host uses the current chat model. Set these variables in the host process environment **before starting DSH**. For Desktop, the app itself must inherit them at launch. Setting them only during `dsh plugin add` has no effect on later launches. Harness reserves the `DSH_` prefix, so keep these settings out of `.env` files.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |

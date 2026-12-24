@@ -10,7 +10,11 @@ const [, , binary, target = "web", source] = process.argv;
 assert.ok(target === "web" || target === "desktop", "Use web or desktop");
 const dsh = binary ? resolve(binary) : "dsh";
 const root = mkdtempSync(join(tmpdir(), "next-prompt-"));
+// Preserve the network route and CA settings needed to fetch public Git
+// packages. Keep user profiles, model credentials and npm config isolated.
+const network = /^(?:(?:https?|all|no)_proxy|node_extra_ca_certs|ssl_cert_file|git_ssl_cainfo)$/i;
 const env = {
+  ...Object.fromEntries(Object.entries(process.env).filter(([key]) => network.test(key))),
   PATH: process.env.PATH,
   HOME: root, USERPROFILE: root, APPDATA: root, LOCALAPPDATA: root,
   DSH_HOME: join(root, ".dsh"),

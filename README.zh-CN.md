@@ -39,6 +39,7 @@ dsh web
 ### 版本与更新
 
 - 固定版本时，将安装命令末尾的包名换成 `"github:tzzs/dsh-next-prompt#v0.2.0"`。从本地安装包升级或切换版本时，用目标来源重新运行相应的 `add` 命令，然后重启客户端。
+- **没有安装 Git** 时，将任一安装命令中的 `github:tzzs/dsh-next-prompt` 换成 `https://github.com/tzzs/dsh-next-prompt/archive/refs/tags/v0.2.0.tar.gz`。Harness 会通过 HTTPS 直接下载这个版本。
 - 本地安装时，将包名替换为 `dsh-next-prompt-0.2.0.tgz` 的绝对路径。只要配置仍引用该路径，就需要保留原文件。
 - 适用 Harness 版本为 `0.3.0-rc.4`、`0.3.0-rc.5`、`0.4.0-alpha.1`。桌面端自带运行环境，独立 CLI 的 Node.js 版本要求为 `^24.22.3 || >=26.13.1`。Cordis、LLM、Typert 和 Zod 由宿主提供，pnpm 可能会提示配置目录缺少这些同级依赖。
 - 命令行负责安装插件，建议显示在桌面端和 Web 端的聊天输入框。Pi 终端用户可使用 [Pi Next Prompt](https://github.com/tzzs/pi-next-prompt)。
