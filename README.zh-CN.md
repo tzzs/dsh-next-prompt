@@ -2,11 +2,11 @@
 
 [English](./README.md) · **简体中文**
 
-适用于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) **桌面端和 Web 端**的输入框插件。助手完成回复后，空输入框会以浅色显示一条你可能想发的消息。按 **Tab** 或 **→** 接受到草稿，还能继续编辑。确认内容后，按 **Enter** 才会发送。
+Next Prompt 是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) **桌面端和 Web 端**的输入框插件。助手完成回复后，空输入框会以浅色显示一条你可能想发的消息。按 **Tab** 或 **→** 填入草稿，修改后按 **Enter** 发送。按 **Esc** 即可忽略建议。
 
-![助手提议补充回归测试，空输入框显示用户口吻的建议。接受后，用户在草稿中补充了限制条件。](./assets/demo.gif)
+![Harness 英文演示。用户按 Tab 接受“为空姓名添加回归测试”的建议，补充“也要覆盖只含空格的情况”，按 Enter 发送，再按 Esc 忽略下一条建议。](./assets/demo.gif)
 
-*演示使用真实的 Harness Web 界面和本地预设模型回复。出现浅色文字时，发送按钮仍然不可用。*
+*Harness Web 实录，回复由本地脚本模拟。按 Tab 将浅色建议填入草稿后，发送按钮才会亮起。*
 
 **默认开启 Smart。** 每轮符合条件的回复最多触发一次额外的预测调用，可能产生费用。插件不会自动发送消息或执行工具。建议较长时，界面可能显示省略号，接受后请先看完整草稿。
 
@@ -114,4 +114,6 @@ npm run test:install -- /absolute/path/to/dsh web "github:tzzs/dsh-next-prompt#v
 npm run test:install -- /absolute/path/to/desktop/dsh desktop "github:tzzs/dsh-next-prompt#v0.2.0"
 ```
 
-[MIT 许可证](./LICENSE)
+[问题反馈](https://github.com/tzzs/dsh-next-prompt/issues) · [问题标签](https://github.com/tzzs/dsh-next-prompt/labels) · [更新记录](./CHANGELOG.md) · [MIT 许可证](./LICENSE)
+
+GitHub 相关话题 · [deepseek-harness](https://github.com/topics/deepseek-harness) · [dsh-plugin](https://github.com/topics/dsh-plugin) · [prompt-suggestions](https://github.com/topics/prompt-suggestions) · [ghost-text](https://github.com/topics/ghost-text)

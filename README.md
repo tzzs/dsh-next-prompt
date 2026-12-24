@@ -2,11 +2,11 @@
 
 **English** · [简体中文](./README.zh-CN.md)
 
-An input plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) **Desktop and Web**. After a reply finishes, it suggests a short message in your voice. Press **Tab** or **→** to put it into the draft, edit it, and press **Enter** when you are ready to send.
+Next Prompt is a plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) **Desktop and Web**. After the assistant finishes a reply, a suggestion for your next message can appear in the empty composer. Press **Tab** or **→** to accept it, edit the draft, then press **Enter** to send. Press **Esc** to dismiss the suggestion.
 
-![The assistant offers to add a regression test. A gray user request appears in the empty composer. After accepting, the user adds a condition.](./assets/demo.gif)
+![The assistant offers to add a test. Tab accepts “Add a regression test for empty names.” The user adds “Cover whitespace too.” and presses Enter. Esc dismisses the next suggestion.](./assets/demo.gif)
 
-*Captured in Harness Web with scripted replies in a local test workspace. The Send button stays disabled until the suggestion becomes a draft.*
+*Recorded in Harness Web with scripted replies. The Send button stays disabled until Tab turns the gray suggestion into a draft.*
 
 **Smart is on by default.** Each eligible turn can make one additional billable prediction request. A suggestion never sends a message or runs a tool. Review the entire draft before sending, especially if the preview was truncated.
 
@@ -112,4 +112,6 @@ npm run test:install -- /absolute/path/to/dsh web "github:tzzs/dsh-next-prompt#v
 npm run test:install -- /absolute/path/to/desktop/dsh desktop "github:tzzs/dsh-next-prompt#v0.2.0"
 ```
 
-[MIT License](./LICENSE)
+[Issues](https://github.com/tzzs/dsh-next-prompt/issues) · [Issue labels](https://github.com/tzzs/dsh-next-prompt/labels) · [Changelog](./CHANGELOG.md) · [MIT License](./LICENSE)
+
+Related GitHub topics · [deepseek-harness](https://github.com/topics/deepseek-harness) · [dsh-plugin](https://github.com/topics/dsh-plugin) · [prompt-suggestions](https://github.com/topics/prompt-suggestions) · [ghost-text](https://github.com/topics/ghost-text)
