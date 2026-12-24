@@ -1,5 +1,5 @@
-// Exercise the exact Web module that ships in the archive, including the
-// loader boundary, React subscriptions, slash menu and dynamic placeholder.
+// Desktop loads the same client module as Web, with a custom origin. Test
+// the shipped file, the slash menu, the dynamic placeholder and acceptance.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -8,13 +8,18 @@ import { act, createElement } from "react";
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-test("Web module mounts, requests by session ID, selects the right composer and cleans up", async t => {
-  const dom = new JSDOM('<div data-composer-card><div id="observer"></div><div data-composer-input></div><div id="ghost" data-composer-placeholder></div></div>',
-    { pretendToBeVisual: true, url: "http://localhost/" });
+test("Web loads the client, accepts with Tab and cleans up", t =>
+  exerciseClient(t, "http://localhost/", "Tab"));
+test("Desktop loads the client and accepts with Right even without persistent storage", t =>
+  exerciseClient(t, "dsh-app://app/", "ArrowRight"));
+
+async function exerciseClient(t, url, key) {
+  const dom = new JSDOM('<div data-composer-card><div id="observer"></div><div data-composer-input contenteditable></div><div id="ghost" data-composer-placeholder></div></div>',
+    { pretendToBeVisual: true, url });
   const { window } = dom;
-  Object.assign(globalThis, {
-    window, document: window.document, localStorage: window.localStorage, IS_REACT_ACT_ENVIRONMENT: true,
-  });
+  Object.assign(globalThis, { window, document: window.document, IS_REACT_ACT_ENVIRONMENT: true });
+  // JSDOM's custom scheme has an opaque origin. Keep the real throwing getter.
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, get: () => window.localStorage });
   window.document.documentElement.lang = "zh-CN";
   const { createRoot } = await import("react-dom/client");
   const observer = createRoot(document.getElementById("observer"));
@@ -26,9 +31,9 @@ test("Web module mounts, requests by session ID, selects the right composer and 
   });
   let module;
   window.__ModuleLoader__ = { load(entry) { module = entry; } };
-  await import("../lib/client.js");
+  await import("../lib/client.js?test=" + key);
   assert.equal(module.id, "dsh-next-prompt");
-  const web = module.factory(createRequire(import.meta.url));
+  const client = module.factory(createRequire(import.meta.url));
   const slots = new Map();
   const commands = new Map();
   const calls = [];
@@ -66,14 +71,15 @@ test("Web module mounts, requests by session ID, selects the right composer and 
       return { async dispose() { for (const stop of unmount.reverse()) await stop(); } };
     },
   };
-  const dispose = await web.apply(ctx);
+  const dispose = await client.apply(ctx);
   const scope = { sessionId: "current" };
   const cmd = commands.get("predict");
   assert.equal(cmd.label(), "下一句预测");
   assert.equal((await cmd.ui.options(scope))[0].active, true);
+  const drafts = [];
   const inputActions = {
     captureInsertion() { return { start: 0, end: 0, draftRev: 7 }; },
-    insertText() { throw new Error("Nothing should submit or insert in this test"); },
+    insertText(text, span) { drafts.push({ text, span }); return true; },
   };
   const render = (running, id = scope.sessionId) => act(() => {
     observer.render(createElement(slots.get("conversation.input.overlay").component, {
@@ -86,13 +92,21 @@ test("Web module mounts, requests by session ID, selects the right composer and 
   await render(false);
   await render(true);
   await render(false);
-  await wait(230);
-  assert.deepEqual(calls.map(row => row.request), [scope]);
   const placeholder = "conversation.input.placeholder";
+  await t.waitFor(() => assert.ok(slots.has(placeholder)), { timeout: 3000, interval: 10 });
+  assert.deepEqual(calls.map(row => row.request), [scope]);
   const row = slots.get(placeholder);
   assert.equal(row.options.select({ sessionId: "other" }), null);
   await act(() => ghost.render(createElement(row.component, { matched: row.options.select(scope) })));
   assert.match(document.getElementById("ghost").textContent, /验证边界情况Tab \/ →/);
+  assert.deepEqual(drafts, []);
+  const input = document.querySelector("[data-composer-input]");
+  document.querySelector("[data-dsh-next-prompt]").getClientRects = () => [{}];
+  const press = () => input.dispatchEvent(new window.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+  assert.equal(press(), false);
+  assert.equal(press(), true);
+  assert.deepEqual(drafts, [{ text: "验证边界情况", span: { start: 0, end: 0, draftRev: 7 } }]);
+  assert.equal(slots.has(placeholder), false);
 
   window.dispatchEvent(new window.StorageEvent("storage", { key: "dsh-next-prompt.mode", newValue: "off" }));
   assert.equal(slots.has(placeholder), false);
@@ -106,8 +120,11 @@ test("Web module mounts, requests by session ID, selects the right composer and 
   assert.equal(slots.get(placeholder).options.select(scope).text, "再补一个回归测试");
   assert.equal(calls.length, 1);
   cmd.ui.onSelect({ id: "smart" }, scope);
-  assert.equal(localStorage.getItem("dsh-next-prompt.mode"), "smart");
-  assert.equal(localStorage.length, 1);
+  assert.equal((await cmd.ui.options(scope))[0].active, true);
+  if (url.startsWith("http:")) {
+    assert.equal(localStorage.getItem("dsh-next-prompt.mode"), "smart");
+    assert.equal(localStorage.length, 1);
+  }
   assert.equal(slots.has(placeholder), false);
   await render(true);
   await render(false, "other");
@@ -118,4 +135,4 @@ test("Web module mounts, requests by session ID, selects the right composer and 
   assert.equal(slots.size, 0);
   assert.equal(commands.size, 0);
   assert.equal(released, true);
-});
+}

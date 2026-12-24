@@ -1,12 +1,19 @@
 {
   "name": "dsh-next-prompt",
-  "version": "0.1.0",
-  "description": "Suggest a next user message after DeepSeek Harness completes a turn. Accept with Tab or Right Arrow and edit before sending.",
+  "version": "0.2.0",
+  "description": "Editable next-message suggestions for DeepSeek Harness Desktop and Web. Accept with Tab or Right Arrow after a reply.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tzzs/dsh-next-prompt.git"
+  },
+  "homepage": "https://github.com/tzzs/dsh-next-prompt#readme",
+  "bugs": "https://github.com/tzzs/dsh-next-prompt/issues",
   "type": "module",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
+    "deepseek-harness-desktop",
     "prompt-suggestions"
   ],
   "main": "./lib/index.js",
@@ -49,8 +56,8 @@
     "build": "node build.mjs",
     "check": "tsc --noEmit",
     "test": "npm run build && node --test test/*.test.mjs",
-    "prepack": "npm run build",
-    "test:install": "node test/install.mjs"
+    "pack:plugin": "npm run build && npm pack",
+    "test:install": "npm run build && node test/install.mjs"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.2.1",

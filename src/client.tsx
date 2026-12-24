@@ -118,7 +118,7 @@ function register(ctx: Context) {
             detail: t("回复后额外请求一次模型", "One extra model request after a reply") +
               (enabled ? " · " + statuses[status]() : "") },
           { id: "off", label: t("关闭预测", "Off"), active: !enabled,
-            detail: t("此浏览器不再请求建议", "Stop requesting suggestions in this browser") },
+            detail: t("在当前客户端关闭自动预测", "Turn off automatic suggestions here") },
           { id: "test", label: t("预览快捷键", "Test shortcuts"),
             detail: t("仅本地示例，不调用模型", "Local example with no model request") },
         ];

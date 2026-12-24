@@ -170,10 +170,19 @@ test("the wire schema rejects arbitrary prompts, route overrides and empty sessi
   ]) assert.equal(schema.safeParse(value).success, false);
 });
 
-test("non-owner remote callers cannot access prediction or the model", async () => {
-  const ctx = { invocation: { peer: { principal: { kind: "guest" } } } };
-  const value = await NextPrompt.prototype.predict.call({ ctx }, { sessionId: "demo" }, new AbortController().signal);
-  assert.deepEqual(value, skipped);
+test("Desktop's owner can request one draft and a remote guest cannot consume it", async t => {
+  const f = await fixture(t);
+  const predictAs = kind => {
+    const invocation = { peer: { principal: { kind } } };
+    const service = f.ctx.extend({ invocation }).nextPrompt;
+    return service.predict({ sessionId: f.session.id }, new AbortController().signal);
+  };
+  f.complete();
+  assert.deepEqual(await predictAs("guest"), skipped);
+  assert.equal(f.calls.length, 0);
+  assert.deepEqual(await predictAs("owner"), suggestion);
+  assert.deepEqual(await predictAs("owner"), skipped);
+  assert.equal(f.calls.length, 1);
 });
 
 test("timeout reports a diagnostic and cancels the provider", async t => {
